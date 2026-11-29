@@ -14,12 +14,9 @@ let punch;
 let greenPlatform;
 let brownPlatform;
 let mossPlatform;
-let startScreenImage;
-let gameStarted = false;
 
 // Loads the image before the game starts
 function preload() {
-  startScreenImage = loadImage("assets/start-screen.png");
   punchImage = loadImage("assets/punch.png");
   backgroundImage = loadImage("assets/background.png");
   greenBranchImage = loadImage("assets/branch-green.png");
@@ -37,11 +34,13 @@ function setup() {
 }
 // Runs continuously to draw the game
 function draw() {
-  if (!gameStarted) {
-    image(startScreenImage, 0, 0, 400, 600);
-    return;
+  image(backgroundImage, 0, 0, 400, 600); // Draws the jungle background
+
+  punch.update();
+
+  if (mossPlatform.visible) {
+    mossPlatform.display();
   }
-  image(backgroundImage, 0, 0, 400, 600);
   greenPlatform.display();
   brownPlatform.display();
   mossPlatform.display();
@@ -61,17 +60,12 @@ function draw() {
   punch.display();
 
   if (punch.isColliding(greenPlatform) === true) {
-    console.log("Choco");
+    punch.jump();
   } else if (punch.isColliding(brownPlatform) === true) {
-    console.log("Choco con brown");
-  } else if (punch.isColliding(mossPlatform) === true) {
+    punch.jump();
+  } else if (punch.isColliding(mossPlatform) === true && mossPlatform.visible) {
     mossPlatform.visible = false;
-  }
-}
-function mousePressed() {
-  if (gameStarted === false) {
-    if (mouseX >= 100 && mouseX <= 300 && mouseY >= 450 && mouseY <= 530) {
-      gameStarted = true;
-    }
+
+    punch.jump();
   }
 }

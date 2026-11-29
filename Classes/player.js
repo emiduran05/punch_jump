@@ -5,45 +5,63 @@ export class Player {
     this.posY = posY;
     this.width = width;
     this.height = height;
+    this.velocityY = 0;
+    this.gravity = 0.4;
+    this.jumpForce = -16;
   }
 
   display() {
     image(this.image, this.posX, this.posY, this.width, this.height);
 
-    if(this.posY <= 500 - this.height){
+    if (this.posY <= 500 - this.height) {
       this.posY += 5;
 
-    }else{
+    } else {
 
     }
 
-  
-  
 
-    
+
+
+
   }
 
   moveLeft() {
-    if(this.posX === 0){
+    if (this.posX === 0) {
 
-    }else{
+    } else {
       this.posX = this.posX - 10;
 
     }
   }
 
   moveRight() {
-    this.posX += 10;
+
+    if (this.posX === 400 - this.width) {
+
+    } else {
+      this.posX = this.posX + 10;
+    }
   }
 
   isColliding(object) {
-        if (
-            Math.abs(this.posY + this.height - object.posY) < 5 &&
-            this.posX + this.width >= object.posX &&
-            this.posX <= object.posX + object.width
-        ) {
-            return true;
-        }
-        return false;
+    if (
+      Math.abs(this.posY + this.height - object.posY) < 5 &&
+      this.posX + this.width >= object.posX &&
+      this.posX <= object.posX + object.width
+    ) {
+      return true;
     }
+    return false;
+  }
+
+  update() {
+    this.previousY = this.posY;
+
+    this.velocityY += this.gravity;
+    this.posY += this.velocityY;
+}
+  jump() {
+    this.velocityY = this.jumpForce;
+  }
 }
