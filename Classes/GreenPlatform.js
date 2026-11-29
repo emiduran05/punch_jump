@@ -10,4 +10,5 @@ export class Platform {
   display() {
     image(this.image, this.posX, this.posY, this.width, this.height);
   }
+  
 }
