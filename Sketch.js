@@ -1,4 +1,3 @@
-
 /*class Player */
 
 import { Player } from "./Classes/player.js";
@@ -11,10 +10,14 @@ let backgroundImage; // Stores the jungle background
 let greenBranchImage; // Stores the green branch image
 let brownBranchImage; // Stores the brown branch image
 let mossBranchImage; // Stores the moss branch image
+let startScreenImage; // Stores the start screen image
+let instructionsImage; // Stores the instructions image
+let gameState = "start";
 let punch;
 let greenPlatform;
 let brownPlatform;
 let mossPlatform;
+let gameOverImage; // Stores the game over image
 
 // Loads the image before the game starts
 function preload() {
@@ -23,10 +26,13 @@ function preload() {
   greenBranchImage = loadImage("assets/branch-green.png");
   brownBranchImage = loadImage("assets/branch-brown.png");
   mossBranchImage = loadImage("assets/branch-moss.png");
+  startScreenImage = loadImage("assets/start-screen.png");
+  instructionsImage = loadImage("assets/instructions.png");
   punch = new Player(punchImage, 200, 0, 60, 70);
   greenPlatform = new Platform(greenBranchImage, 120, 400, 160, 60);
-  brownPlatform = new BrownPlatform(brownBranchImage,50,250,160,60, 5);
-  mossPlatform = new MossPLatform(mossBranchImage,220,150,160,60,true);
+  brownPlatform = new BrownPlatform(brownBranchImage, 50, 250, 160, 60, 5);
+  mossPlatform = new MossPLatform(mossBranchImage, 220, 150, 160, 60, true);
+  gameOverImage = loadImage("assets/game-over.png");
 }
 
 // Runs once when the game starts
@@ -35,17 +41,30 @@ function setup() {
 }
 // Runs continuously to draw the game
 function draw() {
+  if (gameState === "start") {
+    image(startScreenImage, 0, 0, 400, 600);
+    return;
+  }
+  if (gameState === "instructions") {
+    image(instructionsImage, 0, 0, 400, 600);
+    return;
+  }
+  if (gameState === "gameOver") {
+    image(gameOverImage, 0, 0, 400, 600);
+    return;
+  }
   image(backgroundImage, 0, 0, 400, 600); // Draws the jungle background
 
   punch.update();
-
-  if(mossPlatform.visible){
+  if (punch.posY > height) {
+    gameState = "gameOver";
+  }
+  if (mossPlatform.visible) {
     mossPlatform.display();
-
   }
   greenPlatform.display();
   brownPlatform.display();
-
+  mossPlatform.display();
 
   //// Displays Punch's image on the screen
 
@@ -62,21 +81,35 @@ function draw() {
 
   punch.display();
 
-  if(punch.isColliding(greenPlatform)){
+  if (punch.isColliding(greenPlatform) === true) {
     punch.jump();
-}
-
-if(punch.isColliding(brownPlatform)){
+  } else if (punch.isColliding(brownPlatform) === true) {
     punch.jump();
-}
-
-if(mossPlatform.visible && punch.isColliding(mossPlatform)){
-    console.log("Moss collision detected");
+  } else if (punch.isColliding(mossPlatform) === true && mossPlatform.visible) {
     mossPlatform.visible = false;
+
     punch.jump();
+  }
 }
-
-
-  
+function mousePressed() {
+  if (gameState === "start") {
+    if (mouseX > 108 && mouseX < 292 && mouseY > 470 && mouseY < 518) {
+      gameState = "instructions";
+    }
+  } else if (gameState === "instructions") {
+    if (mouseX > 90 && mouseX < 310 && mouseY > 475 && mouseY < 525) {
+      gameState = "play";
+    }
+  } else if (gameState === "gameOver") {
+    if (mouseX > 70 && mouseX < 330 && mouseY > 470 && mouseY < 540) {
+      resetGame();
+      gameState = "play";
+    }
+  }
 }
-
+function resetGame() {
+  punch = new Player(punchImage, 200, 0, 60, 70);
+  greenPlatform = new Platform(greenBranchImage, 120, 400, 160, 60);
+  brownPlatform = new BrownPlatform(brownBranchImage, 50, 250, 160, 60, 5);
+  mossPlatform = new MossPLatform(mossBranchImage, 220, 150, 160, 60, true);
+}
