@@ -77,6 +77,7 @@ function draw() {
   if (keyIsDown(RIGHT_ARROW) === true) {
     punch.moveRight();
   }
+  
 
   punch.display();
 
