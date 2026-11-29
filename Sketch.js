@@ -58,21 +58,23 @@ function draw() {
   if (keyIsDown(RIGHT_ARROW) === true) {
     punch.moveRight();
   }
+  
 
   punch.display();
 
-  if(punch.isColliding(greenPlatform) === true){
+  if(punch.isColliding(greenPlatform)){
     punch.jump();
-  }else if(punch.isColliding(brownPlatform) === true){
-    punch.jump();
+}
 
-  }else if(punch.isColliding(mossPlatform) === true && mossPlatform.visible){
+if(punch.isColliding(brownPlatform)){
+    punch.jump();
+}
+
+if(mossPlatform.visible && punch.isColliding(mossPlatform)){
+    console.log("Moss collision detected");
     mossPlatform.visible = false;
-  
     punch.jump();
-
-  }
-
+}
 
 
   
