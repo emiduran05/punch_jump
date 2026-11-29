@@ -7,7 +7,7 @@ export class Player {
     this.height = height;
     this.velocityY = 0;
     this.gravity = 0.4;
-    this.jumpForce = -16;
+    this.jumpForce = -19;
   }
 
   display() {
@@ -44,16 +44,19 @@ export class Player {
     }
   }
 
-  isColliding(object) {
+isColliding(object) {
     if (
-      Math.abs(this.posY + this.height - object.posY) < 5 &&
-      this.posX + this.width >= object.posX &&
-      this.posX <= object.posX + object.width
+        this.velocityY > 0 &&
+        this.previousY + this.height <= object.posY &&
+        this.posY + this.height >= object.posY &&
+        this.posX + this.width >= object.posX &&
+        this.posX <= object.posX + object.width
     ) {
-      return true;
+        return true;
     }
+
     return false;
-  }
+}
 
   update() {
     this.previousY = this.posY;
