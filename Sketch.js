@@ -17,6 +17,7 @@ let punch;
 let greenPlatform;
 let brownPlatform;
 let mossPlatform;
+let gameOverImage; // Stores the game over image
 
 // Loads the image before the game starts
 function preload() {
@@ -31,6 +32,7 @@ function preload() {
   greenPlatform = new Platform(greenBranchImage, 120, 400, 160, 60);
   brownPlatform = new BrownPlatform(brownBranchImage, 50, 250, 160, 60, 5);
   mossPlatform = new MossPLatform(mossBranchImage, 220, 150, 160, 60, true);
+  gameOverImage = loadImage("assets/game-over.png");
 }
 
 // Runs once when the game starts
@@ -47,10 +49,16 @@ function draw() {
     image(instructionsImage, 0, 0, 400, 600);
     return;
   }
+  if (gameState === "gameOver") {
+    image(gameOverImage, 0, 0, 400, 600);
+    return;
+  }
   image(backgroundImage, 0, 0, 400, 600); // Draws the jungle background
 
   punch.update();
-
+  if (punch.posY > height) {
+    gameState = "gameOver";
+  }
   if (mossPlatform.visible) {
     mossPlatform.display();
   }
@@ -91,5 +99,16 @@ function mousePressed() {
     if (mouseX > 90 && mouseX < 310 && mouseY > 475 && mouseY < 525) {
       gameState = "play";
     }
+  } else if (gameState === "gameOver") {
+    if (mouseX > 70 && mouseX < 330 && mouseY > 470 && mouseY < 540) {
+      resetGame();
+      gameState = "play";
+    }
   }
+}
+function resetGame() {
+  punch = new Player(punchImage, 200, 0, 60, 70);
+  greenPlatform = new Platform(greenBranchImage, 120, 400, 160, 60);
+  brownPlatform = new BrownPlatform(brownBranchImage, 50, 250, 160, 60, 5);
+  mossPlatform = new MossPLatform(mossBranchImage, 220, 150, 160, 60, true);
 }
