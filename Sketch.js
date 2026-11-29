@@ -44,7 +44,7 @@ function draw() {
   image(backgroundImage, 0, 0, 400, 600);
   greenPlatform.display();
   brownPlatform.display();
-  msossPlatform.display();
+  mossPlatform.display();
 
   //// Displays Punch's image on the screen
 
