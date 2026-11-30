@@ -1,4 +1,4 @@
-import { Platform } from "./Classes/GreenPlatform.js";
+import { Platform } from "./GreenPlatform.js";
 
 export class BrownPlatform extends Platform {
 
@@ -24,7 +24,7 @@ export class BrownPlatform extends Platform {
     }
 
     moveRight(){
-        this.posX += this.speed
+        this.posX += this.speed;
     }
 
 
