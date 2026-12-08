@@ -1,6 +1,6 @@
-import { Platform } from "./GreenPlatform.js";
+import { Platform } from "./Classes/GreenPlatform.js";
 
-export class MossPPlatform extends Platform {
+export class MossPLatform extends Platform {
 
     constructor(image, posX, posY, width, height, visible ){
         super(image, posX, posY, width, height);
