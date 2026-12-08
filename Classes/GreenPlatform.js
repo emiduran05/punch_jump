@@ -7,8 +7,9 @@ export class Platform {
     this.height = height;
   }
 
+
   display() {
     image(this.image, this.posX, this.posY, this.width, this.height);
   }
-  
+ 
 }

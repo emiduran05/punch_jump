@@ -1,5 +1,6 @@
 export class Player {
 
+
   constructor(image, posX, posY, width, height) {
     this.image = image;
     this.posX = posX;
@@ -12,9 +13,11 @@ export class Player {
     this.jumpForce = -19;
   }
 
+
   display() {
     image(this.image, this.posX, this.posY, this.width, this.height);
   }
+
 
   moveLeft() {
     if (this.posX > 0) {
@@ -22,13 +25,16 @@ export class Player {
     }
   }
 
+
   moveRight() {
     if (this.posX < 400 - this.width) {
       this.posX = Math.min(400 - this.width, this.posX + 10);
     }
   }
 
+
   isColliding(object) {
+
 
     if (
       this.velocityY > 0 &&
@@ -40,14 +46,17 @@ export class Player {
       return true;
     }
 
+
     return false;
   }
+
 
   update() {
     this.previousY = this.posY;
     this.velocityY += this.gravity;
     this.posY += this.velocityY;
   }
+
 
   jump() {
     this.velocityY = this.jumpForce;
